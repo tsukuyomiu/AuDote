@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Platform, Alert } from 'react-native';
 import { AlertButton, AlertState } from './types';
@@ -124,15 +123,9 @@ function WebAlertModal({ alertState, onButtonPress, onHide }: WebAlertModalProps
   }
 
   // Determine button style
-  const getButtonStyle = (button: AlertButton, index: number) => {
+  const getButtonStyle = (_button: AlertButton, index: number) => {
     const isLast = index === alertState.buttons.length - 1;
-    const baseStyle = [styles.button];
-    
-    if (alertState.buttons.length > 1 && !isLast) {
-      baseStyle.push(styles.buttonWithBorder);
-    }
-    
-    return baseStyle;
+    return [styles.button, alertState.buttons.length > 1 && !isLast ? styles.buttonWithBorder : null];
   };
 
   // Determine button text style
